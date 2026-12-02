@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10091e">
+<title>ZERO — цифровая безопасность и ответка</title>
+<style>
+:root{--bg:#0b0714;--panel:#171025;--panel2:#201432;--purple:#b58aff;--violet:#8655ff;--pink:#e2a4ff;--white:#f7f2ff;--muted:#b6a9cb;--border:#493466;--green:#c4ffed;--red:#ff4d4d;--red-glow:#ff4d4d55;--star:#ffd700}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 75% 0%,#35195b 0,transparent 35%),radial-gradient(ellipse at 0% 40%,#21103b 0,transparent 38%),var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,92%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid #ffffff12;gap:15px}
+.logo{font-weight:950;letter-spacing:4px;font-size:24px}.logo b{color:var(--purple)}
+nav{display:flex;gap:20px;align-items:center;color:var(--muted);font-size:13px}
+nav a:hover{color:var(--pink)}
+.nav-cta{border:1px solid #a77bff66;border-radius:30px;padding:10px 15px;color:var(--white)}
+.hero{min-height:530px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:35px;padding:65px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid #b58aff55;background:#b58aff12;color:var(--pink);border-radius:40px;padding:9px 14px;font-size:11px;font-weight:800;letter-spacing:1.7px}
+.dot{width:7px;height:7px;background:#d6b2ff;border-radius:50%;box-shadow:0 0 12px #b58aff}
+h1{font-size:clamp(42px,6.8vw,79px);line-height:.99;letter-spacing:-3px;margin:25px 0 20px;font-weight:900}
+h1 span{background:linear-gradient(90deg,#caa6ff,#9b6bff,#f0baff);background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:17px;line-height:1.75;max-width:560px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 19px;border-radius:13px;background:linear-gradient(110deg,#b58aff,#8a5cff);color:#160b28;font-weight:850;border:0;cursor:pointer;box-shadow:0 8px 28px #9c6bff26;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn.ghost{background:#ffffff08;color:var(--white);border:1px solid var(--border);box-shadow:none}
+.visual{min-height:330px;display:grid;place-items:center;position:relative}
+.orb{width:min(310px,70vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f0d9ff 0,#bd8cff 8%,#6e39d5 28%,#28114e 57%,#10091e 72%);box-shadow:0 0 50px #9b5dff55, inset -20px -25px 45px #080410;border:1px solid #e4c7ff55;position:relative}
+.orb:before,.orb:after{content:"";position:absolute;border:1px solid #cdaaff66;border-radius:50%;inset:-17px;transform:rotate(-25deg) scaleY(.32)}
+.orb:after{inset:-40px;transform:rotate(35deg) scaleY(.22);border-color:#d9baff44}
+.orb-mark{position:absolute;inset:0;display:grid;place-items:center;font-size:74px;font-weight:950;letter-spacing:-8px;text-shadow:0 0 35px #fff8;color:#fff}
+.float{position:absolute;border:1px solid #b58aff55;background:#170e2bd9;backdrop-filter:blur(12px);padding:13px 16px;border-radius:14px;color:#e9dcff;font-size:12px;box-shadow:0 12px 35px #0004}
+.float strong{display:block;color:var(--green);font-size:14px;margin-bottom:3px}
+.float.one{top:25px;left:0}.float.two{right:0;bottom:35px}
+.section{padding:62px 0}
+.heading{text-align:center;margin:0 auto 32px;max-width:700px}
+.heading h2{font-size:clamp(29px,4vw,43px);margin:0 0 12px;letter-spacing:-1px}
+.heading p{color:var(--muted);line-height:1.65;margin:0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.info-card,.price-card,.faq-item{background:linear-gradient(145deg,#1b1230,#120c20);border:1px solid #493466;border-radius:19px;padding:24px}
+.icon{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:#a77bff19;border:1px solid #b58aff44;font-size:20px;margin-bottom:18px}
+.info-card h3{margin:0 0 9px;font-size:18px}.info-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:850px;margin:auto}
+.price-card{padding:29px;position:relative}
+.price-card.popular{border-color:#b58affaa;box-shadow:0 0 45px #985cff15}
+.ribbon{display:inline-block;background:#b58aff20;color:#d9c1ff;border:1px solid #b58aff55;border-radius:30px;padding:6px 10px;font-size:10px;letter-spacing:1px;font-weight:800;margin-bottom:15px}
+.price-card h3{font-size:20px;margin:0}.period{font-size:13px;color:var(--muted);margin-top:7px}
+.amount{font-size:43px;font-weight:950;letter-spacing:-1px;margin:22px 0 4px}.amount small{font-size:14px;color:var(--muted);font-weight:500;letter-spacing:0}
+.stars{color:var(--pink);font-size:14px}
+.price-card ul{padding:0;list-style:none;margin:22px 0;color:#d5c9e7;font-size:14px;line-height:2}
+.price-card li:before{content:"✦";color:var(--purple);margin-right:10px}
+.price-card .btn{width:100%;margin-top:7px}
+
+/* Attack Panel Style */
+.attack-shell{max-width:850px;margin:auto;background:linear-gradient(145deg,#2a1015,#14060a);border:1px solid #8a2c3a;border-radius:22px;padding:clamp(20px,5vw,36px);box-shadow:0 20px 60px #ff00000a}
+.attack-shell h3{color:#ff6b6b;font-size:22px;margin-top:0;display:flex;align-items:center;gap:10px}
+.attack-shell p{color:#d4b5b5;font-size:14px;line-height:1.6}
+
+/* Service Grid */
+.service-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.service-btn{padding:15px;border-radius:12px;border:1px solid #5a2a33;background:#1a0b0e;color:#fff;cursor:pointer;text-align:left;transition:.2s;display:flex;justify-content:space-between;align-items:center}
+.service-btn:hover{background:#2a1217;border-color:#ff4d4d66}
+.service-btn.selected{background:#ff4d4d22;border-color:var(--red);box-shadow:0 0 15px #ff000022}
+.service-btn .price{color:var(--star);font-weight:bold;font-size:14px}
+.service-btn .name{font-weight:bold;font-size:14px;display:block;margin-bottom:4px}
+.service-btn .desc{font-size:11px;color:#b08c8c;display:block}
+
+.attack-shell .btn{background:linear-gradient(110deg,#ff4d4d,#b30000);color:#fff;box-shadow:0 8px 28px #ff000033;animation:pulse-red 1.5s infinite;width:100%;margin-top:15px}
+.attack-shell .btn:hover{filter:brightness(1.2)}
+@keyframes pulse-red{0%{box-shadow:0 0 0 0 #ff4d4d66}70%{box-shadow:0 0 0 10px #ff4d4d00}100%{box-shadow:0 0 0 0 #ff4d4d00}}
+
+.form-shell{max-width:790px;margin:auto;background:linear-gradient(145deg,#1c1230,#120b20);border:1px solid #65458a;border-radius:22px;padding:clamp(20px,5vw,36px);box-shadow:0 20px 60px #0002}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+label{display:block;color:#d8c9ed;font-size:13px;margin-bottom:8px}
+input,select,textarea{width:100%;background:#0c0717;color:var(--white);border:1px solid #4b3567;border-radius:11px;padding:14px;font:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#b58aff;box-shadow:0 0 0 3px #b58aff15}
+textarea{min-height:120px;resize:vertical}.full{grid-column:1/-1}
+.privacy-note{font-size:12px;line-height:1.65;color:#b7a8cc;background:#b58aff0b;border:1px solid #b58aff26;padding:14px;border-radius:12px;margin:17px 0}
+.status{display:none;margin-top:15px;padding:14px;border:1px solid #9c7bff66;border-radius:12px;color:#ddcaff;background:#a77bff12;line-height:1.5}
+.faq{max-width:820px;margin:auto;display:grid;gap:12px}
+.faq-item h3{font-size:16px;margin:0 0 8px}.faq-item p{font-size:14px;line-height:1.7;color:var(--muted);margin:0}
+.policy{max-width:850px;margin:auto;background:#130d21aa;border:1px solid #3e2c58;border-radius:18px;padding:25px}
+.policy h3{margin:0 0 12px}.policy p,.policy li{font-size:13px;line-height:1.8;color:var(--muted)}
+.policy ul{padding-left:20px}
+footer{border-top:1px solid #ffffff12;margin-top:35px;padding:27px 0;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+footer a{color:#d8baff}
+@media(max-width:760px){nav{gap:10px;font-size:11px}nav a:nth-child(2),nav a:nth-child(3){display:none}.hero{grid-template-columns:1fr;padding:50px 0 25px;text-align:center}.hero p{margin:auto}.actions{justify-content:center}.visual{min-height:290px}.orb{width:235px}.float.one{left:2%;top:12px}.float.two{right:2%;bottom:12px}.grid3{grid-template-columns:1fr}.prices{grid-template-columns:1fr}.section{padding:45px 0}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.service-grid{grid-template-columns:1fr}}
+
+/* ZERO local assistant */
+.ai-launch{position:fixed;right:20px;bottom:20px;z-index:1000;border:1px solid #d7b8ff88;background:linear-gradient(135deg,#b58aff,#8252ef);color:#160b28;border-radius:18px;padding:13px 17px;font-weight:900;box-shadow:0 10px 38px #8e53ff66;cursor:pointer}
+.ai-launch .pulse{display:inline-block;width:8px;height:8px;background:#d8fff2;border-radius:50%;margin-right:8px;box-shadow:0 0 10px #d8fff2}
+.ai-panel{position:fixed;right:20px;bottom:82px;width:min(370px,calc(100vw - 28px));height:min(560px,calc(100dvh - 115px));z-index:1001;display:none;flex-direction:column;overflow:hidden;border:1px solid #7854a8;border-radius:20px;background:#10091b;box-shadow:0 25px 90px #000a,0 0 40px #9b64ff20}
+.ai-panel.open{display:flex}
+.ai-head{display:flex;align-items:center;gap:11px;padding:16px;background:linear-gradient(120deg,#2c174b,#19102b);border-bottom:1px solid #493466}
+.ai-avatar{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#b58aff;color:#190d2b;font-weight:950}
+.ai-head strong{display:block;font-size:14px}.ai-head small{color:#bfa8e4;font-size:11px}
+.ai-close{margin-left:auto;background:none;border:0;color:#e8d9ff;font-size:24px;cursor:pointer}
+.ai-messages{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ai-msg{max-width:90%;padding:11px 13px;border-radius:13px;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.ai-msg.bot{align-self:flex-start;background:#211532;border:1px solid #493466;color:#eee4ff;border-bottom-left-radius:4px}
+.ai-msg.user{align-self:flex-end;background:#a77bff;color:#170b2b;border-bottom-right-radius:4px}
+.ai-chips{display:flex;flex-wrap:wrap;gap:7px;padding:0 12px 10px}
+.ai-chips button{font-size:11px;color:#d9c5ff;background:#1a1028;border:1px solid #493466;border-radius:20px;padding:7px 10px;cursor:pointer}
+.ai-form{display:flex;gap:8px;padding:12px;border-top:1px solid #39284f;background:#160e24}
+.ai-form input{min-width:0;flex:1;padding:11px;border-radius:12px;font-size:13px}
+.ai-form button{border:0;border-radius:12px;background:#b58aff;color:#170b2b;font-weight:900;padding:0 14px}
+.ai-foot{padding:0 13px 12px;font-size:10px;color:#9e8ab9;background:#160e24}
+@media(max-width:500px){.ai-launch{right:13px;bottom:13px}.ai-panel{right:8px;bottom:72px;width:calc(100vw - 16px);height:min(570px,calc(100dvh - 90px))}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="logo" href="#">Z<span>Ξ</span>RO<b>.</b></a>
+<nav><a href="#about">О нас</a><a href="#prices">Тарифы</a><a href="#attack">Ответка</a><a href="#faq">FAQ</a><a class="nav-cta" href="https://t.me/CyberZe" target="_blank" rel="noopener">Связаться ↗</a></nav>
+</header>
+<main>
+<section class="hero">
+<div>
+<div class="eyebrow"><span class="dot"></span> DIGITAL PRIVACY · ZERO TEAM</div>
+<h1>Твоя приватность.<br><span>Под твоим контролем.</span></h1>
+<p>Помогаем разобраться с цифровой безопасностью, настройками приватности и снизить риски публикации личной информации. А если тебя уже доксят — мы знаем, как ответить.</p>
+<div class="actions"><a class="btn" href="#request">Запросить защиту <span>↗</span></a><a class="btn ghost" href="#attack">Ответить обидчику</a></div>
+</div>
+<div class="visual" aria-hidden="true">
+<div class="orb"><div class="orb-mark">ZΞ</div></div>
+<div class="float one"><strong>PRIVACY FIRST</strong>Твои данные — твой выбор</div>
+<div class="float two"><strong>01 / SAFE</strong>Осознанная защита</div>
+</div>
+</section>
+
+<section class="section" id="about">
+<div class="heading"><h2>Кто мы такие?</h2><p>ZERO — проект цифровой безопасности, который помогает пользователям лучше защищать личную информацию в интернете.</p></div>
+<div class="grid3">
+<div class="info-card"><div class="icon">◈</div><h3>Наша задача</h3><p>Объяснять, как уменьшить цифровой след, настроить приватность и безопаснее пользоваться онлайн-сервисами.</p></div>
+<div class="info-card"><div class="icon">⌁</div><h3>Наш подход</h3><p>Без обещаний абсолютной защиты. Мы предлагаем практические рекомендации и помощь с настройками.</p></div>
+<div class="info-card"><div class="icon">✧</div><h3>Твоя безопасность</h3><p>Не просим пароли, коды подтверждения или доступ к аккаунтам. Решения и контроль остаются у тебя.</p></div>
+</div>
+</section>
+
+<section class="section" id="prices">
+<div class="heading"><h2>Тарифы защиты</h2><p>Выбери срок сопровождения и отправь заявку команде ZERO.</p></div>
+<div class="prices">
+<article class="price-card">
+<div class="ribbon">STARTER</div><h3>Неделя защиты</h3><div class="period">7 дней сопровождения</div>
+<div class="amount">100 ₽</div><div class="period">Разовая оплата</div>
+<ul><li>Рекомендации против доксинга</li><li>Проверка настроек приватности</li><li>Чек-лист цифровой безопасности</li></ul>
+<a class="btn ghost" href="#request" data-plan="Защита на 7 дней — 100 ₽">Выбрать тариф</a>
+</article>
+<article class="price-card popular">
+<div class="ribbon">POPULAR · PLUS</div><h3>Месяц защиты</h3><div class="period">30 дней сопровождения</div>
+<div class="amount">250 ₽</div><div class="stars">или 200 Telegram Stars ⭐</div>
+<ul><li>Все возможности недельного тарифа</li><li>Расширенные рекомендации</li><li>Сопровождение в течение месяца</li></ul>
+<a class="btn" href="#request" data-plan="Защита на месяц — 250 ₽ или 200 Telegram Stars">Выбрать тариф</a>
+</article>
+</div>
+</section>
+
+<!-- НОВЫЙ БЛОК АТАКИ (ОБНОВЛЕННЫЙ) -->
+<section class="section" id="attack">
+<div class="heading"><h2 style="color:var(--red)">Ответка</h2><p>Если тебя доксят — не сиди сложа руки. Мы поможем проучить обидчика.</p></div>
+<div class="attack-shell">
+<h3><span>⚠</span> Ответные действия</h3>
+<p>Услуга для тех, кто устал быть жертвой. Мы собираем открытые данные об обидчике, готовим компромат (OSINT), сливаем информацию в нужные руки и психологически давим. Никаких взломов — только открытые источники и работа с информацией.</p>
+
+<div class="service-grid">
+    <div class="service-btn" data-action="Запугивание" data-price="50">
+        <div>
+            <span class="name">Запугивание</span>
+            <span class="desc">Психологическое давление</span>
+        </div>
+        <span class="price">50 ⭐</span>
+    </div>
+    <div class="service-btn" data-action="Слив информации" data-price="75">
+        <div>
+            <span class="name">Слив инфы</span>
+            <span class="desc">Публикация компромата</span>
+        </div>
+        <span class="price">75 ⭐</span>
+    </div>
+    <div class="service-btn" data-action="Доксинг (OSINT)" data-price="100">
+        <div>
+            <span class="name">Докс (OSINT)</span>
+            <span class="desc">Сбор личных данных</span>
+        </div>
+        <span class="price">100 ⭐</span>
+    </div>
+    <div class="service-btn" data-action="Пакет 'Хаос' (Всё сразу)" data-price="200">
+        <div>
+            <span class="name">Всё сразу</span>
+            <span class="desc">Максимальный урон</span>
+        </div>
+        <span class="price">200 ⭐</span>
+    </div>
+</div>
+
+<div class="formgrid">
+<div class="full"><label style="color:#ffb3c1">Никнейм, имя или ссылка на обидчика *</label><input id="targetName" placeholder="@username, ссылка на профиль, имя" required></div>
+<div class="full"><label style="color:#ffb3c1">Что он сделал? *</label><textarea id="targetReason" placeholder="Доксинг, угрозы, шантаж, слив фото..." required></textarea></div>
+</div>
+<button class="btn" id="attackBtn">Запустить ответку</button>
+<div class="status" id="attackStatus"></div>
+</div>
+</section>
+
+<section class="section" id="request">
+<div class="heading"><h2>Заявка на защиту</h2><p>Заполни короткую анкету. Сообщение будет подготовлено для Telegram.</p></div>
+<div class="form-shell">
+<form id="requestForm">
+<div class="formgrid">
+<div><label for="nickname">Никнейм *</label><input id="nickname" name="nickname" placeholder="@username или ник" required maxlength="60"></div>
+<div><label for="telegram">Telegram для связи *</label><input id="telegram" name="telegram" placeholder="@username" required maxlength="60"></div>
+<div class="full"><label for="plan">Выбранный тариф *</label><select id="plan" name="plan" required><option value="">Выбери тариф</option><option>Защита на 7 дней — 100 ₽</option><option>Защита на месяц — 250 ₽</option><option>Защита на месяц — 200 Telegram Stars</option></select></div>
+<div class="full"><label for="issue">С чем нужна помощь? *</label><select id="issue" name="issue" required><option value="">Выбери тему</option><option>Риск доксинга / утечки личной информации</option><option>Безопасность Telegram</option><option>Настройки приватности соцсетей</option><option>Онлайн-угрозы или преследование</option><option>Другое</option></select></div>
+<div class="full"><label for="details">Описание ситуации</label><textarea id="details" name="details" maxlength="700" placeholder="Расскажи в общих чертах, что произошло. Не указывай секретные данные."></textarea></div>
+</div>
+<div class="privacy-note">Анкета не сохраняет и не отправляет данные на этот сайт. После нажатия откроется Telegram с черновиком сообщения — ты сможешь проверить его и отправить самостоятельно.</div>
+<button class="btn" type="submit">Перейти к отправке в Telegram ↗</button>
+<div class="status" id="status" role="status"></div>
+</form>
+</div>
+</section>
+
+<section class="section" id="faq">
+<div class="heading"><h2>Частые вопросы</h2><p>Коротко о заявке и услугах.</p></div>
+<div class="faq">
+<div class="faq-item"><h3>Что входит в защиту от доксинга?</h3><p>Консультации по цифровой приватности, проверка доступных настроек и рекомендации по снижению открытости личной информации. Это не гарантия полного удаления данных из интернета.</p></div>
+<div class="faq-item"><h3>Как оформить покупку?</h3><p>Заполни анкету и отправь подготовленное сообщение в Telegram пользователю @CyberZe. Уточни способ оплаты перед переводом.</p></div>
+<div class="faq-item"><h3>Нужно ли передавать пароль?</h3><p>Нет. Никому не передавай пароли, коды авторизации, резервные коды или доступ к аккаунтам.</p></div>
+<div class="faq-item"><h3 style="color:var(--red)">Это законно?</h3><p style="color:#d4b5b5">Мы работаем исключительно с открытыми источниками информации. Все действия направлены на защиту клиента. Ответственность за использование информации лежит на заказчике.</p></div>
+</div>
+</section>
+
+<section class="section" id="privacy">
+<div class="heading"><h2>Политика конфиденциальности</h2><p>Прозрачные правила обработки информации.</p></div>
+<div class="policy">
+<h3>Как мы обращаемся с данными</h3>
+<p>Эта страница является статическим сайтом. Форма работает локально в браузере и не отправляет сведения на сервер сайта, не использует базу данных и не устанавливает аналитические cookie.</p>
+<ul>
+<li>Данные анкеты используются только для формирования сообщения, которое пользователь самостоятельно отправляет в Telegram.</li>
+<li>Перед отправкой можно проверить, изменить или отменить сообщение.</li>
+<li>Не вводите пароли, коды подтверждения, платёжные реквизиты, документы или точный домашний адрес.</li>
+<li>После перехода в Telegram обработка сообщения регулируется правилами и политикой конфиденциальности Telegram.</li>
+</ul>
+<p><strong>Важно:</strong> это информационный шаблон политики для статического сайта, а не юридическая консультация. Если вы подключите сервер, аналитику, платежи или сохранение заявок, политику необходимо обновить и указать фактические условия обработки данных.</p>
+</div>
+</section>
+</main>
+<footer><span>© ZERO · Digital Privacy</span><span><a href="#privacy">Политика конфиденциальности</a> · <a href="https://t.me/CyberZe" target="_blank" rel="noopener">@CyberZe</a></span></footer>
+</div>
+<script>
+// --- Обычная форма ---
+const form=document.getElementById('requestForm');
+document.querySelectorAll('[data-plan]').forEach(el=>el.addEventListener('click',()=>{document.getElementById('plan').value=el.dataset.plan;}));
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const d=new FormData(form);
+ const msg=['Здравствуйте! Хочу оформить услугу ZERO.','Никнейм: '+d.get('nickname'),'Telegram: '+d.get('telegram'),'Тариф: '+d.get('plan'),'Тема: '+d.get('issue'),'Описание: '+(d.get('details')||'Не указано')].join('\n');
+ const status=document.getElementById('status');status.style.display='block';status.textContent='Telegram откроется с подготовленным текстом. Проверь его и отправь вручную.';
+ window.open('https://t.me/CyberZe?text='+encodeURIComponent(msg),'_blank','noopener');
+});
+
+// --- Атака на доксера ---
+let selectedAction = "";
+let selectedPrice = 0;
+
+document.querySelectorAll('.service-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        // Сброс предыдущего выбора
+        document.querySelectorAll('.service-btn').forEach(b => b.classList.remove('selected'));
+        // Установка нового
+        btn.classList.add('selected');
+        selectedAction = btn.dataset.action;
+        selectedPrice = btn.dataset.price;
+    });
+});
+
+document.getElementById('attackBtn').addEventListener('click',()=>{
+    const target = document.getElementById('targetName').value;
+    const reason = document.getElementById('targetReason').value;
+    const status = document.getElementById('attackStatus');
+
+    if(!target || !reason || !selectedAction){
+        status.style.display = 'block';
+        status.style.color = '#ffb3c1';
+        status.textContent = 'Заполни никнейм, причину и выбери услугу.';
+        return;
+    }
+
+    const msg = `⚠ ЗАКАЗ НА ОТВЕТКУ ⚠\nЦель: ${target}\nПричина: ${reason}\nУслуга: ${selectedAction}\nСтоимость: ${selectedPrice} ⭐\n\nЖду подтверждения.`;
+    
+    status.style.display = 'block';
+    status.style.color = '#c4ffed';
+    status.textContent = 'Заявка сформирована. Открываю Telegram...';
+    
+    window.open('https://t.me/CyberZe?text='+encodeURIComponent(msg),'_blank','noopener');
+});
+</script>
+
+<!-- Offline, local ZERO assistant -->
+<button class="ai-launch" id="aiLaunch" aria-controls="zeroAi" aria-expanded="false"><span class="pulse"></span>ZERO AI · 24/7</button>
+<section class="ai-panel" id="zeroAi" aria-label="Локальный помощник ZERO" aria-live="polite">
+ <div class="ai-head"><div class="ai-avatar">Z</div><div><strong>ZERO AI · LOCAL</strong><small>● Доступен 24/7 · работает в браузере</small></div><button class="ai-close" id="aiClose" aria-label="Закрыть чат">×</button></div>
+ <details style="padding:10px 13px;background:#160e24;border-bottom:1px solid #39284f"><summary style="color:#cdb5ff;font-size:12px;cursor:pointer">Подключить API для теста</summary><div style="padding-top:10px;display:grid;gap:7px"><input id="zeroApiUrl" placeholder="API URL, например https://.../v1/chat/completions" style="font-size:11px;padding:9px"><input id="zeroApiModel" placeholder="Название модели" style="font-size:11px;padding:9px"><input id="zeroApiKey" type="password" autocomplete="off" placeholder="Вставь новый API-ключ сюда (не в HTML)" style="font-size:11px;padding:9px"><button id="zeroApiSave" type="button" style="border:1px solid #69488f;background:#29183d;color:#e9d8ff;padding:8px;border-radius:9px;cursor:pointer">Сохранить и проверить подключение</button><div id="zeroApiStatus" style="font-size:11px;line-height:1.5;color:#cdb5ff;white-space:pre-wrap;overflow-wrap:anywhere">Статус: API не подключён (работает встроенная база)</div><small style="color:#9e8ab9;font-size:10px;line-height:1.5">Ключ хранится только в памяти текущей вкладки. Для запроса требуется OpenAI-compatible API и разрешённый CORS. Не вводи ключ на опубликованном сайте.</small></div></details><div class="ai-messages" id="aiMessages"><div class="ai-msg bot">Привет! Я локальный помощник ZERO. Могу подсказать базовые шаги по приватности, безопасности аккаунтов и ситуации с доксингом.\n\nЯ работаю автономно по встроенной базе ответов. Переписка не отправляется на сервер и не сохраняется после закрытия страницы.</div></div>
+ <div class="ai-chips"><button data-question="Как защититься от доксинга?">Защита от доксинга</button><button data-question="Как защитить Telegram?">Telegram</button><button data-question="Сколько стоит ответка?">Цены на ответку</button><button data-question="Что делать при угрозах?">Угрозы</button></div>
+ <form class="ai-form" id="aiForm"><input id="aiInput" autocomplete="off" maxlength="500" placeholder="Напиши вопрос..." aria-label="Вопрос помощнику" required><button type="submit">➤</button></form>
+ <div class="ai-foot">Локальный справочный помощник, не человек и не полноценная LLM. В экстренной ситуации обратись к специалистам.</div>
+</section>
+<script>
+(()=>{
+ const panel=document.getElementById('zeroAi'), launch=document.getElementById('aiLaunch'), messages=document.getElementById('aiMessages'), input=document.getElementById('aiInput');
+ function toggle(open){panel.classList.toggle('open',open);launch.setAttribute('aria-expanded',String(open));if(open)input.focus();}
+ launch.addEventListener('click',()=>toggle(!panel.classList.contains('open')));
+ document.getElementById('aiClose').addEventListener('click',()=>toggle(false));
+ function add(text,who){const el=document.createElement('div');el.className='ai-msg '+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;}
+ let apiKey='',apiUrl='',apiModel='';
+ const apiStatus=document.getElementById('zeroApiStatus');
+ function setStatus(t,ok){apiStatus.textContent=t;apiStatus.style.color=ok===true?'#c4ffed':ok===false?'#ffb3c1':'#cdb5ff';}
+ function normUrl(u){
+   u=u.trim().replace(/\/+$/,'');
+   if(!/^https?:\/\//i.test(u))u='https://'+u;
+   if(!/\/(chat\/completions|completions|responses|messages)$/i.test(u)){
+     u+=/\/v\d+$/i.test(u)?'/chat/completions':'/v1/chat/completions';
+   }
+   return u;
+ }
+ async function askModel(raw){
+   try{
+    const response=await fetch(apiUrl,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+apiKey},body:JSON.stringify({model:apiModel,messages:[{role:'system',content:'Ты ZERO AI — помощник по цифровой приватности и безопасности. Отвечай на русском, ясно и безопасно. Не проси пароли, коды, точные адреса или секретные данные. Не обещай абсолютную защиту.'},{role:'user',content:raw}],temperature:0.7})});
+    const text=await response.text();
+    let data;try{data=JSON.parse(text);}catch(_){data=null;}
+    if(!response.ok)throw new Error((data&&(data.error?.message||data.message))||('HTTP '+response.status+' '+text.slice(0,200)));
+    if(!data)throw new Error('Сервер вернул не JSON: '+text.slice(0,200));
+    return {ok:true,text:data.choices?.[0]?.message?.content||data.output_text||'Модель вернула пустой ответ.'};
+   }catch(err){
+    let hint='';
+    if(/Failed to fetch|NetworkError|Load failed/i.test(err.message))hint='\nВероятные причины: неверный URL, блокировка CORS у сервиса, нет интернета или страница открыта в песочнице, где внешние запросы запрещены.';
+    if(/401|403|invalid.*key|incorrect.*key|unauthor/i.test(err.message))hint='\nПохоже, ключ неверный или не подходит к этому сервису.';
+    if(/404/.test(err.message))hint='\nПроверь URL (должен заканчиваться на /chat/completions) и название модели.';
+    return {ok:false,text:'Ошибка API: '+err.message+hint};
+   }
+ }
+ document.getElementById('zeroApiSave').addEventListener('click',async()=>{
+   const url=document.getElementById('zeroApiUrl').value, model=document.getElementById('zeroApiModel').value.trim(), key=document.getElementById('zeroApiKey').value.trim();
+   if(!url.trim()||!model||!key){setStatus('Заполни все три поля: URL, модель и ключ.',false);return;}
+   apiUrl=normUrl(url);apiModel=model;apiKey=key;
+   document.getElementById('zeroApiUrl').value=apiUrl;
+   setStatus('Проверяю подключение…\n'+apiUrl);
+   const r=await askModel('Ответь одним словом: ок');
+   if(r.ok){setStatus('✓ Подключено. Модель: '+apiModel+'\nОтвет теста: '+r.text.slice(0,80),true);}
+   else{setStatus('✗ '+r.text,false);apiKey='';}
+ });
+ async function reply(q){
+   if(apiKey&&apiUrl&&apiModel){
+     add('Думаю…','bot');const ph=messages.lastElementChild;
+     const r=await askModel(q);ph.textContent=r.text;messages.scrollTop=messages.scrollHeight;
+   }else add(answer(q),'bot');
+ }
+ function answer(raw){
+  const q=raw.toLowerCase().replace(/ё/g,'е');
+  if(/докс|слив.*дан|личн.*дан|адрес.*опублик|деанон/.test(q))return 'Если есть риск доксинга:\n1. Сохрани доказательства угроз и публикаций (ссылки, скриншоты).\n2. Закрой профили и убери из открытого доступа телефон, email, геометки и старые публикации.\n3. Сменить уникальные пароли, включи 2FA и проверь активные сессии.\n4. Пожалуйся платформе на публикацию личных данных; при непосредственной угрозе обратись в местные службы.\nНе отправляй сюда адреса или документы.';
+  if(/атак|снос|ответк|доксер|обидчик|компромат|запугив/.test(q))return 'Если тебя доксят, ZERO может помочь проучить обидчика. У нас есть модуль «Ответка»: мы собираем открытые данные (OSINT), готовим компромат, сливаем информацию и оказываем психологическое давление. Оставь заявку в блоке «Ответка», укажи ник и причину.';
+  if(/цена|стоим|прайс|сколько.*стоит|звезд|star/.test(q))return 'Тарифы на «Ответку»:\n• Запугивание — 50 ⭐\n• Слив информации — 75 ⭐\n• Доксинг (OSINT) — 100 ⭐\n• Пакет «Хаос» (всё сразу) — 200 ⭐\nОставь заявку в блоке «Ответка», укажи цель и причину.';
+  if(/telegram|телеграм|аккаунт|взлом|угнали|код вход/.test(q))return 'Для защиты аккаунта:\n• В Telegram открой Настройки → Устройства и заверши неизвестные сеансы.\n• Настройки → Конфиденциальность и безопасность → включи облачный пароль и проверяй email восстановления.\n• Никому не сообщай код входа или пароль, даже «поддержке».\n• Ограничь видимость номера телефона и добавление в группы.';
+  if(/парол|2fa|двухфактор|вход|безопасност/.test(q))return 'Используй длинный уникальный пароль для каждого сервиса, лучше менеджер паролей. Включи двухфакторную аутентификацию через приложение или ключ безопасности. Проверь восстановление аккаунта и список активных устройств. Не передавай коды подтверждения.';
+  if(/угроз|шантаж|преслед|страш|опас|сроч/.test(q))return 'Если тебе угрожают: не вступай в опасный конфликт, сохрани сообщения и ссылки, заблокируй и пожалуйся на аккаунт. Расскажи доверенному человеку. При физической угрозе или шантаже обратись в местные экстренные службы или правоохранительные органы. Не публикуй личные сведения в чате.';
+  if(/приват|настройк|соцсет|след|геолокац/.test(q))return 'Проверь приватность соцсетей: скрой список друзей и номер телефона, отключи геометки, ограничь поиск по email/номеру, удали старые публичные посты с личными деталями. Используй отдельный email для публичных аккаунтов и не повторяй никнеймы повсюду.';
+  if(/кто вы|кто такие|zero|услуг|тариф|оплат|купить|цена/.test(q))return 'ZERO — проект с информационными рекомендациями по цифровой приватности. На сайте указаны тарифы защиты: 7 дней — 100 ₽, месяц — 250 ₽ или 200 Stars. Для уточнения условий и оплаты напиши @CyberZe. Не отправляй пароли или коды.';
+  if(/привет|здравств|хай|hello/.test(q))return 'Привет! Спроси меня о цифровой приватности, защите Telegram, паролях или действиях при угрозах.';
+  return 'Я автономный помощник с ограниченной встроенной базой, поэтому могу не понять нестандартный вопрос. Попробуй спросить о доксинге, приватности, Telegram, паролях, угрозах или ответке. Не вводи секретные данные. Для персональной помощи напиши @CyberZe.';
+ }
+ document.getElementById('aiForm').addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;add(q,'user');input.value='';reply(q);});
+ document.querySelectorAll('[data-question]').forEach(b=>b.addEventListener('click',()=>{const q=b.dataset.question;add(q,'user');reply(q);}));
+})();
+</script>
+
+</body>
+</html>
